@@ -491,5 +491,113 @@
             });
         });
     </script>
+    <!-- ❄ ЗИМНИЙ ЭФФЕКТ: включается сам с 1 декабря по конец февраля. Чтобы убрать совсем, удалите весь блок до "конец зимнего эффекта" -->
+    <style>
+        body.winter {
+            background-color: #b4c6de;
+            background-image: linear-gradient(180deg, rgba(62,102,160,.46), rgba(90,128,180,.28)), url('fon.jpg');
+        }
+        body.winter header p,
+        body.winter footer { color: #1e293b; }
+        body.winter #production-author { color: #9a3412; }
+        /* мягкие края логотипа, чтобы на синем фоне не было светлого квадрата */
+        body.winter header img {
+            -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 76%);
+            mask-image: radial-gradient(closest-side, #000 55%, transparent 76%);
+        }
+        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+        #snow-drift  { position: fixed; left: 0; bottom: 0; width: 100%; height: 56px; pointer-events: none; z-index: -1; }
+    </style>
+    <script>
+    (() => {
+        const month = new Date().getMonth();          // 0 = январь, 11 = декабрь
+        if (![11, 0, 1].includes(month)) return;      // не зима — ничего не делаем
+        document.body.classList.add('winter');
+
+        // Сугроб (лежит позади блоков, текст не закрывает)
+        document.body.insertAdjacentHTML('beforeend', `
+            <svg id="snow-drift" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#dbe7f6" d="M0 30 C140 4 300 14 430 28 S700 44 860 22 S1180 6 1300 24 S1410 22 1440 16 V60 H0Z"/>
+                <path fill="#ffffff" d="M0 44 C120 24 260 30 400 42 S650 52 800 38 S1060 24 1200 40 S1370 44 1440 32 V60 H0Z"/>
+            </svg>`);
+
+        const canvas = document.createElement('canvas');
+        canvas.id = 'snow-canvas';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+
+        // Заготовка снежинки (рисуется один раз — не тормозит)
+        const flake = document.createElement('canvas');
+        flake.width = flake.height = 64;
+        const f = flake.getContext('2d');
+        const g = f.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0,   'rgba(255,255,255,1)');
+        g.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+        g.addColorStop(0.75,'rgba(215,232,255,0.45)');
+        g.addColorStop(1,   'rgba(215,232,255,0)');
+        f.fillStyle = g;
+        f.fillRect(0, 0, 64, 64);
+
+        // 3 слоя: дальний, средний, ближний
+        const LAYERS = [
+            { share: 0.62, size: [3, 5],   speed: [20, 40],  alpha: 0.75, wind: 0.4 },
+            { share: 0.31, size: [6, 10],  speed: [45, 75],  alpha: 0.95, wind: 0.7 },
+            { share: 0.07, size: [13, 22], speed: [85, 130], alpha: 0.75, wind: 1.0 }
+        ];
+        const rand = (a, b) => a + Math.random() * (b - a);
+        let w, h, flakes = [];
+
+        function resize() {
+            const dpr = window.devicePixelRatio || 1;
+            w = canvas.clientWidth;
+            h = canvas.clientHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const total = Math.min(450, Math.round(w * h / 5000));   // густота: меньше число 5000 = больше снега
+            flakes = LAYERS.flatMap(l => Array.from({ length: Math.round(total * l.share) }, () => ({
+                x: rand(0, w), y: rand(0, h),
+                size: rand(...l.size), speed: rand(...l.speed),
+                alpha: l.alpha, wind: l.wind,
+                phase: rand(0, 6.28), sway: rand(0.6, 1.6)
+            })));
+        }
+
+        // Ветер от движения мыши
+        let lastX = null, gust = 0, wind = 0;
+        window.addEventListener('mousemove', e => {
+            if (lastX !== null) gust = Math.max(-280, Math.min(280, gust + (e.clientX - lastX) * 1.2));
+            lastX = e.clientX;
+        });
+        window.addEventListener('resize', resize);
+
+        let prev = performance.now();
+        function tick(now) {
+            const dt = Math.max(0, Math.min((now - prev) / 1000, 0.05));
+            const t = now / 1000;
+            prev = now;
+
+            gust *= Math.exp(-dt * 0.9);                                    // порыв постепенно стихает
+            wind += (gust + Math.sin(t * 0.25) * 18 - wind) * dt * 2.5;     // плюс лёгкий фоновый ветерок
+
+            ctx.clearRect(0, 0, w, h);
+            for (const s of flakes) {
+                s.y += s.speed * dt;
+                s.x += (wind * s.wind + Math.sin(t * s.sway + s.phase) * 14) * dt;
+                if (s.y > h + s.size) { s.y = -s.size; s.x = rand(0, w); }
+                if (s.x > w + s.size) s.x = -s.size;
+                else if (s.x < -s.size) s.x = w + s.size;
+                ctx.globalAlpha = s.alpha;
+                ctx.drawImage(flake, s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        resize();
+        requestAnimationFrame(tick);
+    })();
+    </script>
+    <!-- ❄ конец зимнего эффекта -->
 </body>
 </html>
