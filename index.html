@@ -108,19 +108,19 @@
             transition: .4s;
         }
 
-        /* Синяя тема */
-        .iso-blue { border-left: 5px solid #2563eb; }
-        .iso-blue .iso-icon { color: #2563eb; }
-        .iso-blue:hover { background: #2563eb; border-left-color: #1d4ed8; }
-        .iso-blue:hover::before { background: #1d4ed8; }
-        .iso-blue:hover::after { background: #3b82f6; }
+        /* Красная тема (Новый год) */
+        .iso-red { border-left: 5px solid #dc2626; }
+        .iso-red .iso-icon { color: #dc2626; }
+        .iso-red:hover { background: #dc2626; border-left-color: #b91c1c; }
+        .iso-red:hover::before { background: #b91c1c; }
+        .iso-red:hover::after { background: #ef4444; }
 
-        /* Оранжевая тема */
-        .iso-orange { border-left: 5px solid #ea580c; }
-        .iso-orange .iso-icon { color: #ea580c; }
-        .iso-orange:hover { background: #ea580c; border-left-color: #c2410c; }
-        .iso-orange:hover::before { background: #c2410c; }
-        .iso-orange:hover::after { background: #f97316; }
+        /* Зелёная тема (Новый год) */
+        .iso-green { border-left: 5px solid #16a34a; }
+        .iso-green .iso-icon { color: #16a34a; }
+        .iso-green:hover { background: #16a34a; border-left-color: #15803d; }
+        .iso-green:hover::before { background: #15803d; }
+        .iso-green:hover::after { background: #22c55e; }
 
         .iso-card:hover .iso-icon,
         .iso-card:hover h2,
@@ -134,6 +134,46 @@
         }
         .quote-author {
             font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        /* ❄ НОВОГОДНЯЯ ГИРЛЯНДА по краям карточек (лампочки добавляет скрипт ниже) */
+        .lights {
+            position: absolute; left: 12px; right: 12px; height: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            pointer-events: none; z-index: 2;
+        }
+        .lights.top { top: 3px; }
+        .lights.bottom { bottom: 3px; }
+        .lights::before { /* провод */
+            content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px;
+            background: rgba(22, 101, 52, .45); transform: translateY(-50%); border-radius: 1px;
+        }
+        .lights i {
+            position: relative; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--c); box-shadow: 0 0 6px 1px var(--c);
+            animation: bulb var(--t) ease-in-out var(--d) infinite;
+        }
+        .lights i::after { /* блик */
+            content: ''; position: absolute; top: 1px; left: 1px; width: 2px; height: 2px;
+            border-radius: 50%; background: rgba(255, 255, 255, .85);
+        }
+        .card-main .lights i { width: 7px; height: 7px; }
+        .card-hover:hover .lights i, .iso-card:hover .lights i { animation-duration: .8s; }
+        @keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+        @media (prefers-reduced-motion: reduce) { .lights i { animation: none; } }
+
+        /* Главные карточки — чуть заметнее остальных */
+        .card-main {
+            border-color: #94a3b8;
+            box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.22), inset 0 2px 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Снежная шапка на нижних кнопках */
+        .iso-card .lights.top { top: 3px; left: 16px; right: 12px; }
+        .iso-snow {
+            position: absolute; top: -8px; left: -4px; width: calc(100% + 8px); height: 13px;
+            pointer-events: none; z-index: 3;
+            filter: drop-shadow(0 1px 1.5px rgba(30, 64, 120, .4));
         }
 
         /* Классы для начального состояния анимации (скрыты до загрузки скрипта) */
@@ -159,69 +199,39 @@
             </div>
         </header>
 
-        <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full max-w-4xl mx-auto">
+        <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 w-full max-w-4xl mx-auto">
             
-            <a href="https://docs.google.com/spreadsheets/d/1ctUjrLakhQzx_TPtwKyVl9GUOMmxofR9xH_uimavjgI/edit?gid=1088589703#gid=1088589703" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-1.5 h-full bg-teal-600"></div>
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-teal-100 p-2 rounded-lg text-teal-700 shadow-sm border border-teal-200/50 flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a href="https://docs.google.com/spreadsheets/d/1ctUjrLakhQzx_TPtwKyVl9GUOMmxofR9xH_uimavjgI/edit?gid=1088589703#gid=1088589703" target="_blank" class="animate-cascade block volume-card rounded-xl p-5 card-main card-hover relative overflow-hidden sm:col-span-1 lg:col-span-3">
+                <div class="absolute top-0 right-0 w-2 h-full bg-teal-600"></div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-teal-100 p-3 rounded-xl text-teal-700 shadow-sm border border-teal-200/50 flex-shrink-0">
+                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight leading-tight">Выработка Плёнки</h2>
-                        <p class="text-[10px] font-black text-teal-700 uppercase tracking-wider mt-0.5">Мониторинг</p>
+                        <h2 class="text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">Выработка Плёнки</h2>
+                        <p class="text-xs font-black text-teal-700 uppercase tracking-wider mt-1">Мониторинг</p>
                     </div>
                 </div>
             </a>
 
-            <a href="https://docs.google.com/spreadsheets/d/1KY_NTotX15taVZSxAHQVXR1lzkE2X-bOVZNqtNGTMOg/edit?gid=1660495135#gid=1660495135" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-1.5 h-full bg-indigo-600"></div>
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-indigo-100 p-2 rounded-lg text-indigo-700 shadow-sm border border-indigo-200/50 flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a href="https://docs.google.com/spreadsheets/d/1KY_NTotX15taVZSxAHQVXR1lzkE2X-bOVZNqtNGTMOg/edit?gid=1660495135#gid=1660495135" target="_blank" class="animate-cascade block volume-card rounded-xl p-5 card-main card-hover relative overflow-hidden sm:col-span-1 lg:col-span-3">
+                <div class="absolute top-0 right-0 w-2 h-full bg-indigo-600"></div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-indigo-100 p-3 rounded-xl text-indigo-700 shadow-sm border border-indigo-200/50 flex-shrink-0">
+                        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
                         </svg>
                     </div>
                     <div>
-                        <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight leading-tight">Выработка ГП</h2>
-                        <p class="text-[10px] font-black text-indigo-700 uppercase tracking-wider mt-0.5">Мониторинг</p>
+                        <h2 class="text-lg md:text-xl font-extrabold text-slate-800 tracking-tight leading-tight">Выработка ГП</h2>
+                        <p class="text-xs font-black text-indigo-700 uppercase tracking-wider mt-1">Мониторинг</p>
                     </div>
                 </div>
             </a>
 
-            <a href="https://docs.google.com/spreadsheets/d/1jzIq8JFClqkMIHc_EC0wdSZUFuCYfyAOnxzRqDNRH8I/edit?gid=644845847#gid=644845847" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-1.5 h-full bg-rose-600"></div>
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-rose-100 p-2 rounded-lg text-rose-700 shadow-sm border border-rose-200/50 flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight leading-tight">Отход</h2>
-                        <p class="text-[10px] font-black text-rose-700 uppercase tracking-wider mt-0.5">Плёнка</p>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://docs.google.com/spreadsheets/d/1-YDvE7emNEwS_rhy1lifZScbNP-z9Ci_sIQT2wyKjoc/edit?gid=1003336684#gid=1003336684" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-1.5 h-full bg-emerald-600"></div>
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-emerald-100 p-2 rounded-lg text-emerald-700 shadow-sm border border-emerald-200/50 flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight leading-tight">Отход</h2>
-                        <p class="text-[10px] font-black text-emerald-700 uppercase tracking-wider mt-0.5">Готовая Продукция</p>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://docs.google.com/spreadsheets/d/1SdPevXKFRQxifJMJr0GaptMyXM-7dZIc9hgjwb6CqKc/edit?gid=1446204136#gid=1446204136" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
+            <a href="https://docs.google.com/spreadsheets/d/1SdPevXKFRQxifJMJr0GaptMyXM-7dZIc9hgjwb6CqKc/edit?gid=1446204136#gid=1446204136" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden lg:col-span-2">
                 <div class="absolute top-0 right-0 w-1.5 h-full bg-blue-600"></div>
                 <div class="flex items-center space-x-3.5">
                     <div class="bg-blue-100 p-2 rounded-lg text-blue-700 shadow-sm border border-blue-200/50 flex-shrink-0">
@@ -236,7 +246,7 @@
                 </div>
             </a>
 
-            <a href="https://docs.google.com/spreadsheets/d/1wkwSZfr48x7tHAMduWYgjkUDm6BxA3PcVIQz3dDfFW8/edit" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
+            <a href="https://docs.google.com/spreadsheets/d/1wkwSZfr48x7tHAMduWYgjkUDm6BxA3PcVIQz3dDfFW8/edit" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden lg:col-span-2">
                 <div class="absolute top-0 right-0 w-1.5 h-full bg-purple-600"></div>
                 <div class="flex items-center space-x-3.5">
                     <div class="bg-purple-100 p-2 rounded-lg text-purple-700 shadow-sm border border-purple-200/50 flex-shrink-0">
@@ -251,7 +261,7 @@
                 </div>
             </a>
 
-            <a href="https://docs.google.com/spreadsheets/d/1Ihd8K-HIdCaVKi1f377hvCO-9iq2YgeyVGdBhJUTsdk/edit?gid=659861680#gid=659861680" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
+            <a href="https://docs.google.com/spreadsheets/d/1Ihd8K-HIdCaVKi1f377hvCO-9iq2YgeyVGdBhJUTsdk/edit?gid=659861680#gid=659861680" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden lg:col-span-2">
                 <div class="absolute top-0 right-0 w-1.5 h-full bg-orange-600"></div>
                 <div class="flex items-center space-x-3.5">
                     <div class="bg-orange-100 p-2 rounded-lg text-orange-700 shadow-sm border border-orange-200/50 flex-shrink-0">
@@ -266,37 +276,7 @@
                 </div>
             </a>
 
-            <a href="https://sergeypresnyakov8-spec.github.io/Moy_Lybimyi_Sklad/" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-1.5 h-full bg-amber-600"></div>
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-amber-100 p-2 rounded-lg text-amber-700 shadow-sm border border-amber-200/50 flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight leading-tight">Остатки склада (Протвино)</h2>
-                        <p class="text-[10px] font-black text-amber-700 uppercase tracking-wider mt-0.5">Краски, Сырьё</p>
-                    </div>
-                </div>
-            </a>
-
-            <a href="https://sergeypresnyakov8-spec.github.io/Flexo/" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-1.5 h-full bg-pink-600"></div>
-                <div class="flex items-center space-x-3.5">
-                    <div class="bg-pink-100 p-2 rounded-lg text-pink-700 shadow-sm border border-pink-200/50 flex-shrink-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-sm md:text-base font-extrabold text-slate-800 tracking-tight leading-tight">Калькулятор Флексопечати</h2>
-                        <p class="text-[10px] font-black text-pink-700 uppercase tracking-wider mt-0.5">Инструмент</p>
-                    </div>
-                </div>
-            </a>
-            
-            <a href="https://docs.google.com/spreadsheets/d/1BkB-VPqMcJeiBuHOPQ9F95RrXZKxYe1V-_0utpqav48/edit" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
+            <a href="https://docs.google.com/spreadsheets/d/1BkB-VPqMcJeiBuHOPQ9F95RrXZKxYe1V-_0utpqav48/edit" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden lg:col-span-2 lg:col-start-2">
                 <div class="absolute top-0 right-0 w-1.5 h-full bg-red-600"></div>
                 <div class="flex items-center space-x-3.5">
                     <div class="bg-red-100 p-2 rounded-lg text-red-700 shadow-sm border border-red-200/50 flex-shrink-0">
@@ -311,8 +291,8 @@
                 </div>
             </a>
 
-            <!-- НОВАЯ 11-Я КНОПКА -->
-            <a href="https://sergeypresnyakov8-spec.github.io/Calc_Plenka_pakety/" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden">
+            <!-- Калькулятор -->
+            <a href="https://sergeypresnyakov8-spec.github.io/Calc_Plenka_pakety/" target="_blank" class="animate-cascade block volume-card rounded-xl p-3.5 card-hover relative overflow-hidden sm:col-span-2 lg:col-span-2">
                 <div class="absolute top-0 right-0 w-1.5 h-full bg-cyan-600"></div>
                 <div class="flex items-center space-x-3.5">
                     <div class="bg-cyan-100 p-2 rounded-lg text-cyan-700 shadow-sm border border-cyan-200/50 flex-shrink-0">
@@ -331,7 +311,8 @@
 
         <div class="iso-wrapper flex-shrink-0">
             
-            <a href="https://docs.google.com/spreadsheets/d/1yI4s1D-wwFTLu4FZAiy1PJ7Bap4mwiG7zy_B2MX-pNM/edit?gid=1239093165#gid=1239093165" target="_blank" class="animate-cascade iso-card iso-blue">
+            <a href="https://docs.google.com/spreadsheets/d/1yI4s1D-wwFTLu4FZAiy1PJ7Bap4mwiG7zy_B2MX-pNM/edit?gid=1239093165#gid=1239093165" target="_blank" class="animate-cascade iso-card iso-red">
+                <svg class="iso-snow" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><rect x="0" y="0" width="200" height="6" rx="3"/><ellipse cx="22" cy="6" rx="9" ry="6"/><ellipse cx="58" cy="6" rx="6" ry="4"/><ellipse cx="95" cy="6" rx="11" ry="7"/><ellipse cx="138" cy="6" rx="7" ry="5"/><ellipse cx="176" cy="6" rx="9" ry="6"/></g></svg>
                 <div class="iso-icon mr-3 flex-shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
@@ -343,7 +324,8 @@
                 </div>
             </a>
 
-            <a href="https://drive.google.com/drive/folders/1Jc0Mr9PaSUgDRCnGqjOWbVGg4S8QGgPI?ths=true" target="_blank" class="animate-cascade iso-card iso-orange">
+            <a href="https://drive.google.com/drive/folders/1Jc0Mr9PaSUgDRCnGqjOWbVGg4S8QGgPI?ths=true" target="_blank" class="animate-cascade iso-card iso-green">
+                <svg class="iso-snow" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><rect x="0" y="0" width="200" height="6" rx="3"/><ellipse cx="22" cy="6" rx="9" ry="6"/><ellipse cx="58" cy="6" rx="6" ry="4"/><ellipse cx="95" cy="6" rx="11" ry="7"/><ellipse cx="138" cy="6" rx="7" ry="5"/><ellipse cx="176" cy="6" rx="9" ry="6"/></g></svg>
                 <div class="iso-icon mr-3 flex-shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -440,6 +422,26 @@
         // Запуск инициализации интерфейса после загрузки DOM
         document.addEventListener('DOMContentLoaded', () => {
             setRandomQuote();
+
+            // ❄ Новогодняя гирлянда: лампочки по верхнему и нижнему краю карточек
+            const bulbColors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6'];
+            document.querySelectorAll('.volume-card, .iso-card').forEach((card, ci) => {
+                const isIso = card.classList.contains('iso-card');
+                const count = isIso ? 8 : (card.classList.contains('card-main') ? 12 : 8);
+                (isIso ? ['top'] : ['top', 'bottom']).forEach((edge, ei) => {
+                    const strip = document.createElement('div');
+                    strip.className = 'lights ' + edge;
+                    strip.setAttribute('aria-hidden', 'true');
+                    for (let i = 0; i < count; i++) {
+                        const bulb = document.createElement('i');
+                        bulb.style.setProperty('--c', bulbColors[(i + ci + ei * 2) % 4]);
+                        bulb.style.setProperty('--d', '-' + (Math.random() * 3).toFixed(2) + 's');
+                        bulb.style.setProperty('--t', (2 + Math.random() * 1.6).toFixed(2) + 's');
+                        strip.appendChild(bulb);
+                    }
+                    card.appendChild(strip);
+                });
+            });
 
             // Опции для плавной физики анимации (Cubic-Bezier)
             const timingTiming = {
